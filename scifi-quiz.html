@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Sci-Fi Should You Read Next?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff2d2d;
+    --ink:#16151a;
+    --paper:#fdf6e9;
+    --yellow:#ffd23f;
+    --teal:#1fb6a6;
+    --pink:#ff6ba6;
+    --blue:#2b59ff;
+    --shadow:6px 6px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Archivo',sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,210,63,.35), transparent 24%),
+      radial-gradient(circle at 88% 12%, rgba(43,89,255,.18), transparent 22%),
+      radial-gradient(circle at 80% 85%, rgba(31,182,166,.25), transparent 26%),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 80px;
+    position:relative;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(var(--ink) 1px, transparent 1px);
+    background-size:22px 22px;opacity:.06;
+  }
+  .wrap{width:100%;max-width:640px;position:relative;z-index:1}
+
+  /* ---------- header ---------- */
+  .tag{
+    display:inline-block;background:var(--red);color:#fff;
+    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;
+    padding:6px 12px;border:3px solid var(--ink);box-shadow:var(--shadow);
+    text-transform:uppercase;transform:rotate(-2deg);margin-bottom:18px;
+  }
+  h1{
+    font-family:'Archivo Black',sans-serif;line-height:.96;
+    font-size:clamp(34px,8.5vw,58px);letter-spacing:-.02em;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1 .hl{background:var(--yellow);box-shadow:0 0 0 4px var(--yellow);}
+  .sub{font-size:17px;max-width:30ch;margin-bottom:26px;line-height:1.45}
+  .sub b{background:var(--teal);color:#fff;padding:1px 5px;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+    font-size:18px;letter-spacing:.02em;cursor:pointer;
+    background:var(--red);color:#fff;border:3px solid var(--ink);
+    padding:16px 26px;box-shadow:var(--shadow);transition:transform .08s, box-shadow .08s;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .btn.alt{background:#fff;color:var(--ink)}
+  .btn.blue{background:var(--blue);color:#fff}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;animation:pop .35s cubic-bezier(.2,1.3,.5,1)}
+  .screen.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* ---------- progress ---------- */
+  .pbar-wrap{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .pbar{flex:1;height:16px;background:#fff;border:3px solid var(--ink);overflow:hidden}
+  .pfill{height:100%;background:repeating-linear-gradient(45deg,var(--red),var(--red) 8px,#ff6b6b 8px,#ff6b6b 16px);width:0;transition:width .35s ease}
+  .pnum{font-family:'Space Mono',monospace;font-size:13px;white-space:nowrap}
+
+  /* ---------- book card ---------- */
+  .card{
+    background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);
+    padding:26px 24px 28px;position:relative;
+  }
+  .card .num{
+    position:absolute;top:-18px;left:-10px;background:var(--yellow);
+    border:3px solid var(--ink);width:46px;height:46px;display:grid;place-items:center;
+    font-family:'Archivo Black',sans-serif;font-size:18px;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--ink);
+  }
+  .card .yr{font-family:'Space Mono',monospace;font-size:13px;color:var(--red);margin-bottom:4px}
+  .card h2{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,6vw,34px);line-height:1;text-transform:uppercase;margin-bottom:6px}
+  .card .author{font-weight:700;font-size:16px;margin-bottom:14px}
+  .card .author .by{font-weight:400;font-style:italic;opacity:.6}
+  .card .pitch{font-size:16px;line-height:1.5;border-left:5px solid var(--teal);padding-left:14px;margin-bottom:8px}
+
+  .prompt{font-family:'Space Mono',monospace;text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 12px;opacity:.7}
+  .reacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .react{
+    background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+    cursor:pointer;padding:14px 4px 10px;text-align:center;transition:transform .08s, box-shadow .08s, background .1s;
+  }
+  .react:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .react:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .react .emo{font-size:30px;display:block;line-height:1}
+  .react .lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;margin-top:7px;display:block}
+  .react.love:hover{background:var(--pink)}
+  .react.like:hover{background:var(--yellow)}
+  .react.meh:hover{background:#e6e6e6}
+  .react.nope:hover{background:var(--blue);color:#fff}
+
+  .navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+  .back{background:none;border:none;cursor:pointer;font-family:'Space Mono',monospace;font-size:13px;text-decoration:underline;color:var(--ink)}
+  .back:disabled{opacity:.25;cursor:default;text-decoration:none}
+
+  /* ---------- results ---------- */
+  .verdict{
+    background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+    box-shadow:var(--shadow);padding:30px 26px;margin-bottom:26px;text-align:center;
+  }
+  .verdict .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+  .verdict h2{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,8vw,48px);line-height:.96;text-transform:uppercase;margin-bottom:14px}
+  .verdict h2 em{font-style:normal;color:var(--red);background:#fff;padding:0 6px}
+  .verdict p{font-size:16px;line-height:1.5;max-width:34ch;margin:0 auto}
+
+  .rec-head{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .rec-head .star{color:var(--red)}
+  .rec{
+    background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);
+    padding:22px 22px 24px;margin-bottom:20px;position:relative;
+  }
+  .rec .rank{
+    position:absolute;top:-16px;right:18px;background:var(--red);color:#fff;
+    font-family:'Archivo Black',sans-serif;font-size:14px;padding:6px 12px;border:3px solid var(--ink);
+    transform:rotate(3deg);box-shadow:3px 3px 0 var(--ink);text-transform:uppercase;letter-spacing:.05em;
+  }
+  .rec .yr{font-family:'Space Mono',monospace;font-size:12px;color:var(--red)}
+  .rec h3{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,5vw,28px);line-height:1;text-transform:uppercase;margin:4px 0 4px}
+  .rec .author{font-weight:700;font-size:15px;margin-bottom:12px}
+  .rec .author .by{font-weight:400;font-style:italic;opacity:.6}
+  .rec .pitch{font-size:15px;line-height:1.45;margin-bottom:12px}
+  .rec .why{background:var(--yellow);border:3px solid var(--ink);padding:10px 12px;font-size:14px;line-height:1.4}
+  .rec .why b{font-family:'Space Mono',monospace;text-transform:uppercase;font-size:11px;letter-spacing:.08em;display:block;margin-bottom:3px}
+
+  .endrow{text-align:center;margin-top:30px}
+  .footer{margin-top:40px;text-align:center;font-family:'Space Mono',monospace;font-size:11px;opacity:.5;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== INTRO ===== -->
+  <section id="intro" class="screen on">
+    <span class="tag">★ The Definitive Quiz ★</span>
+    <h1>What Sci-Fi Should You <span class="hl">Read Next?</span></h1>
+    <p class="sub">Rate <b>12 wildly different</b> novels by vibe alone. Our highly unscientific algorithm reads your soul and prescribes <b>3 books</b> from a list of 100. No reading required (yet).</p>
+    <button class="btn" onclick="startQuiz()">Start the Quiz →</button>
+    <div class="footer">100-novel reading list spans 200 years, 6 continents &amp; every flavor of the genre.</div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="screen">
+    <div class="pbar-wrap">
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <span class="pnum" id="pnum">1 / 12</span>
+    </div>
+    <div id="cardSlot"></div>
+    <p class="prompt">How much does this one's vibe call to you?</p>
+    <div class="reacts">
+      <button class="react love" onclick="rate(2)"><span class="emo">😍</span><span class="lbl">Obsessed</span></button>
+      <button class="react like" onclick="rate(1)"><span class="emo">🙂</span><span class="lbl">Into it</span></button>
+      <button class="react meh"  onclick="rate(0)"><span class="emo">😐</span><span class="lbl">Meh</span></button>
+      <button class="react nope" onclick="rate(-1.5)"><span class="emo">🙅</span><span class="lbl">Hard pass</span></button>
+    </div>
+    <div class="navrow">
+      <button class="back" id="backBtn" onclick="goBack()">← back</button>
+      <span class="pnum" id="hintTap" style="opacity:.5">tap a face to continue</span>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section id="results" class="screen">
+    <div class="verdict">
+      <div class="kicker">Your reader type is…</div>
+      <h2 id="archName"></h2>
+      <p id="archDesc"></p>
+    </div>
+    <div class="rec-head"><span class="star">★</span> Your 3 prescribed reads</div>
+    <div id="recSlot"></div>
+    <div class="endrow">
+      <button class="btn blue" onclick="restart()">↺ Take it again</button>
+    </div>
+    <div class="footer">Recommendations drawn from "100 Popular Science Fiction Novels — A Diverse Reading List."</div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   BOOK DATA — all 100 tagged; "seed:true" = shown in the quiz
+   Tags: classic hardsf spaceopera cyberpunk dystopia climate
+         firstcontact ai timetravel feminist queer afro indigenous
+         translated literary cozy dark military philo romance
+   ============================================================ */
+const BOOKS = [
+ {t:"Frankenstein",a:"Mary Shelley",y:1818,p:"The Gothic novel often credited as the first true work of science fiction.",tags:["classic","philo","dark"]},
+ {t:"The War of the Worlds",a:"H.G. Wells",y:1898,p:"The template for the alien-invasion story.",tags:["classic","firstcontact","military"]},
+ {t:"We",a:"Yevgeny Zamyatin",y:1924,p:"The dystopia that inspired Orwell and Huxley.",tags:["classic","dystopia","translated"]},
+ {t:"Brave New World",a:"Aldous Huxley",y:1932,p:"Engineered happiness and the cost of a frictionless society.",tags:["classic","dystopia","philo"]},
+ {t:"Nineteen Eighty-Four",a:"George Orwell",y:1949,p:"Surveillance, propaganda, and the architecture of totalitarianism.",tags:["classic","dystopia"]},
+ {t:"The Martian Chronicles",a:"Ray Bradbury",y:1950,p:"Lyrical, melancholy stories of the colonization of Mars.",tags:["classic","literary","spaceopera"]},
+ {t:"Foundation",a:"Isaac Asimov",y:1951,p:"The fall of a galactic empire and the science of predicting history.",tags:["classic","spaceopera"]},
+ {t:"Childhood's End",a:"Arthur C. Clarke",y:1953,p:"Benevolent aliens and the strange next step in human evolution.",tags:["classic","firstcontact","philo"]},
+ {t:"The Stars My Destination",a:"Alfred Bester",y:1956,p:"A revenge tale that anticipated cyberpunk by decades.",tags:["classic","cyberpunk","dark"]},
+ {t:"Solaris",a:"Stanisław Lem",y:1961,p:"A sentient ocean-planet and the limits of human understanding.",tags:["classic","firstcontact","translated","philo"]},
+ {t:"Dune",a:"Frank Herbert",y:1965,p:"Ecology, religion, and empire on a desert world; the best-selling SF novel ever.",tags:["classic","spaceopera","philo","climate"],seed:true},
+ {t:"Do Androids Dream of Electric Sheep?",a:"Philip K. Dick",y:1968,p:"What separates the human from the machine.",tags:["classic","ai","philo","dark"]},
+ {t:"Ringworld",a:"Larry Niven",y:1970,p:"The archetypal “big dumb object” of hard SF.",tags:["classic","hardsf","spaceopera"]},
+ {t:"Roadside Picnic",a:"Arkady & Boris Strugatsky",y:1972,p:"The eerie aftermath of an alien visitation.",tags:["translated","firstcontact","dark","philo"]},
+ {t:"Rendezvous with Rama",a:"Arthur C. Clarke",y:1973,p:"A derelict alien starship enters the solar system.",tags:["classic","hardsf","firstcontact"]},
+ {t:"The Forever War",a:"Joe Haldeman",y:1974,p:"Relativistic combat as an allegory for Vietnam.",tags:["classic","military","spaceopera"]},
+ {t:"Neuromancer",a:"William Gibson",y:1984,p:"The novel that coined “cyberspace” and launched cyberpunk.",tags:["classic","cyberpunk","dark"],seed:true},
+ {t:"Ender's Game",a:"Orson Scott Card",y:1985,p:"A child prodigy trained for interstellar war.",tags:["classic","military","spaceopera"]},
+ {t:"Hyperion",a:"Dan Simmons",y:1989,p:"A Canterbury-Tales structure on the eve of galactic catastrophe.",tags:["spaceopera","literary","philo"]},
+ {t:"Snow Crash",a:"Neal Stephenson",y:1992,p:"A satirical, hyper-kinetic vision of the metaverse.",tags:["cyberpunk"]},
+ {t:"The Left Hand of Darkness",a:"Ursula K. Le Guin",y:1969,p:"A world without fixed gender; a landmark of the genre.",tags:["feminist","philo","literary","firstcontact","classic"],seed:true},
+ {t:"The Dispossessed",a:"Ursula K. Le Guin",y:1974,p:"An anarchist utopia weighed against a capitalist one.",tags:["philo","feminist","classic","literary"]},
+ {t:"The Female Man",a:"Joanna Russ",y:1975,p:"Four women from four realities collide in a radical feminist classic.",tags:["feminist","queer","literary"]},
+ {t:"Woman on the Edge of Time",a:"Marge Piercy",y:1976,p:"A vision of a gender-liberated future, glimpsed from a psychiatric ward.",tags:["feminist","timetravel","dystopia"]},
+ {t:"The Handmaid's Tale",a:"Margaret Atwood",y:1985,p:"A theocratic dystopia built on reproductive control.",tags:["dystopia","feminist","literary"],seed:true},
+ {t:"The Sparrow",a:"Mary Doria Russell",y:1996,p:"A Jesuit-led first-contact mission and its devastating fallout.",tags:["firstcontact","philo","literary","dark"]},
+ {t:"The Power",a:"Naomi Alderman",y:2016,p:"Women develop the ability to generate electricity, upending the world order.",tags:["feminist","dystopia"]},
+ {t:"The Calculating Stars",a:"Mary Robinette Kowal",y:2018,p:"An alternate 1950s space race led by a woman mathematician.",tags:["feminist","hardsf","climate"]},
+ {t:"A Memory Called Empire",a:"Arkady Martine",y:2019,p:"An ambassador navigates a seductive, devouring empire.",tags:["spaceopera","queer","philo"]},
+ {t:"A Desolation Called Peace",a:"Arkady Martine",y:2021,p:"First contact and political intrigue; a Hugo-winning sequel.",tags:["spaceopera","queer","firstcontact"]},
+ {t:"Kindred",a:"Octavia E. Butler",y:1979,p:"A Black woman is pulled back in time to an antebellum plantation.",tags:["afro","timetravel","literary","dark"]},
+ {t:"Dawn",a:"Octavia E. Butler",y:1987,p:"Humanity is rescued and remade by an alien species after near-extinction.",tags:["afro","firstcontact","philo"]},
+ {t:"Parable of the Sower",a:"Octavia E. Butler",y:1993,p:"A prophetic climate-collapse dystopia and the birth of a new faith.",tags:["afro","dystopia","climate"],seed:true},
+ {t:"Brown Girl in the Ring",a:"Nalo Hopkinson",y:1998,p:"Afro-Caribbean spirituality in a post-collapse Toronto.",tags:["afro","dystopia"]},
+ {t:"Midnight Robber",a:"Nalo Hopkinson",y:2000,p:"A coming-of-age tale told in Caribbean Creole across two worlds.",tags:["afro","literary"]},
+ {t:"Who Fears Death",a:"Nnedi Okorafor",y:2010,p:"Post-apocalyptic Africa, magic, and survival after genocide.",tags:["afro","dark","philo"]},
+ {t:"Lagoon",a:"Nnedi Okorafor",y:2014,p:"Aliens make first contact off the coast of Lagos, Nigeria.",tags:["afro","firstcontact"]},
+ {t:"Binti",a:"Nnedi Okorafor",y:2015,p:"A Himba girl becomes the first of her people to attend a galactic university.",tags:["afro","spaceopera","cozy"]},
+ {t:"The Fifth Season",a:"N.K. Jemisin",y:2015,p:"A world wracked by apocalypses; the first Hugo of a record three-peat.",tags:["afro","dystopia","dark","literary"]},
+ {t:"The Stone Sky",a:"N.K. Jemisin",y:2017,p:"The shattering conclusion to the Broken Earth trilogy.",tags:["afro","dystopia","dark"]},
+ {t:"The City We Became",a:"N.K. Jemisin",y:2020,p:"New York's boroughs come alive to defend the city.",tags:["afro","dark","firstcontact"]},
+ {t:"The Best of All Possible Worlds",a:"Karen Lord",y:2013,p:"A thoughtful tale of a displaced people and quiet romance.",tags:["afro","romance","cozy","firstcontact"]},
+ {t:"An Unkindness of Ghosts",a:"Rivers Solomon",y:2017,p:"Race and caste aboard a generation ship structured like a slave society.",tags:["afro","queer","spaceopera","dark"]},
+ {t:"The Deep",a:"Rivers Solomon",y:2019,p:"The water-breathing descendants of enslaved women thrown overboard.",tags:["afro","queer","literary"]},
+ {t:"Rosewater",a:"Tade Thompson",y:2016,p:"A psychic and an alien biodome in near-future Nigeria.",tags:["afro","firstcontact","translated"]},
+ {t:"A Master of Djinn",a:"P. Djèlí Clark",y:2021,p:"Steampunk Cairo where magic and djinn reshaped history.",tags:["afro"]},
+ {t:"The Space Between Worlds",a:"Micaiah Johnson",y:2020,p:"A multiverse traveler who can only enter worlds where her other selves are dead.",tags:["afro","queer","timetravel"]},
+ {t:"The Prey of Gods",a:"Nicky Drayden",y:2017,p:"Gods, AI, and genetic engineering collide in a future South Africa.",tags:["afro","ai"]},
+ {t:"Everfair",a:"Nisi Shawl",y:2016,p:"A steampunk alternate history that reclaims the Congo from colonial rule.",tags:["afro"]},
+ {t:"Riot Baby",a:"Tochi Onyebuchi",y:2020,p:"Superpowers, incarceration, and Black rage in America.",tags:["afro","dark","dystopia"]},
+ {t:"The Three-Body Problem",a:"Liu Cixin",y:2008,p:"First Asian winner of the Hugo for Best Novel; alien contact via physics and history.",tags:["hardsf","firstcontact","translated"],seed:true},
+ {t:"The Dark Forest",a:"Liu Cixin",y:2008,p:"A chilling theory of why the universe stays silent.",tags:["hardsf","firstcontact","translated","philo"]},
+ {t:"Death's End",a:"Liu Cixin",y:2010,p:"A cosmic-scale conclusion spanning millions of years.",tags:["hardsf","spaceopera","translated"]},
+ {t:"Vagabonds",a:"Hao Jingfang",y:2016,p:"A Mars-raised generation caught between two political systems.",tags:["translated","philo","literary"]},
+ {t:"Waste Tide",a:"Chen Qiufan",y:2013,p:"Class, labor, and e-waste recycling on a near-future Chinese island.",tags:["translated","cyberpunk","climate"]},
+ {t:"The Membranes",a:"Chi Ta-wei",y:1995,p:"A pioneering queer cyberpunk novel of identity and the body.",tags:["translated","queer","cyberpunk"]},
+ {t:"Harmony",a:"Project Itoh",y:2008,p:"A society of enforced health and wellness, and the revolt against it.",tags:["translated","dystopia"]},
+ {t:"All You Need Is Kill",a:"Hiroshi Sakurazaka",y:2004,p:"A soldier reliving the same battle; basis for Edge of Tomorrow.",tags:["translated","military","timetravel"]},
+ {t:"The Memory Police",a:"Yōko Ogawa",y:1994,p:"An island where objects — and memories — vanish by decree.",tags:["translated","dystopia","literary"]},
+ {t:"Tower",a:"Bae Myung-hoon",y:2009,p:"Linked satirical stories set inside a 674-story skyscraper-nation.",tags:["translated","dystopia"]},
+ {t:"I'm Waiting for You",a:"Kim Bo-Young",y:2021,p:"Relativistic love letters between separated lovers.",tags:["translated","romance","literary"]},
+ {t:"Counterweight",a:"Djuna",y:2023,p:"Corporate espionage and a space elevator on a Southeast Asian island.",tags:["translated","cyberpunk"]},
+ {t:"The Carpet Makers",a:"Andreas Eschbach",y:1995,p:"Interlocking stories around a galaxy-spanning mystery.",tags:["translated","spaceopera"]},
+ {t:"Frankenstein in Baghdad",a:"Ahmed Saadawi",y:2013,p:"A creature stitched from bomb victims stalks war-torn Baghdad.",tags:["translated","dark","literary"]},
+ {t:"The Queue",a:"Basma Abdel Aziz",y:2013,p:"Kafkaesque bureaucracy under an authoritarian regime.",tags:["translated","dystopia"]},
+ {t:"Utopia",a:"Ahmed Khaled Towfik",y:2008,p:"A gated-rich vs. desperate-poor dystopia of future Egypt.",tags:["translated","dystopia","dark"]},
+ {t:"Tender Is the Flesh",a:"Agustina Bazterrica",y:2017,p:"A world that has legalized the farming of humans for meat.",tags:["translated","dark","dystopia"]},
+ {t:"The Tiger Flu",a:"Larissa Lai",y:2018,p:"A queer, post-pandemic feminist future of clones and cures.",tags:["queer","climate","feminist","dystopia"]},
+ {t:"Kalpa Imperial",a:"Angélica Gorodischer",y:1983,p:"A mythic history of an imaginary empire, translated by Le Guin.",tags:["translated","literary"]},
+ {t:"Metro 2033",a:"Dmitry Glukhovsky",y:2005,p:"Survivors of nuclear war live in the tunnels of the Moscow Metro.",tags:["translated","dystopia","dark"]},
+ {t:"Babel-17",a:"Samuel R. Delany",y:1966,p:"Language as a weapon, by a pioneering Black, gay SF master.",tags:["queer","classic","philo","spaceopera","afro"]},
+ {t:"Dhalgren",a:"Samuel R. Delany",y:1975,p:"A dreamlike, experimental epic set in a fractured American city.",tags:["queer","literary","classic","dark","afro"]},
+ {t:"Gideon the Ninth",a:"Tamsyn Muir",y:2019,p:"“Lesbian necromancers in space” — a wildly inventive, irreverent hit.",tags:["queer","dark","spaceopera"],seed:true},
+ {t:"This Is How You Lose the Time War",a:"Amal El-Mohtar & Max Gladstone",y:2019,p:"Rival time agents fall in love through letters.",tags:["queer","romance","timetravel","literary"],seed:true},
+ {t:"The Long Way to a Small, Angry Planet",a:"Becky Chambers",y:2014,p:"A warm, found-family space opera of a diverse crew.",tags:["cozy","queer","spaceopera"]},
+ {t:"A Psalm for the Wild-Built",a:"Becky Chambers",y:2021,p:"Gentle “solarpunk” about a tea monk and a curious robot.",tags:["cozy","queer","climate","ai"],seed:true},
+ {t:"Light from Uncommon Stars",a:"Ryka Aoki",y:2021,p:"A trans violinist, a demonic bargain, and an alien who runs a donut shop.",tags:["queer","cozy","literary"]},
+ {t:"Winter's Orbit",a:"Everina Maxwell",y:2021,p:"A queer arranged-marriage space-opera romance and political thriller.",tags:["queer","romance","spaceopera","cozy"]},
+ {t:"The Future of Another Timeline",a:"Annalee Newitz",y:2019,p:"Feminist time travelers fight over the shape of history.",tags:["feminist","timetravel","queer"]},
+ {t:"Some Desperate Glory",a:"Emily Tesh",y:2023,p:"A radicalized young soldier confronts the cost of her cause; 2024 Hugo winner.",tags:["military","spaceopera","queer"]},
+ {t:"Trail of Lightning",a:"Rebecca Roanhorse",y:2018,p:"A Diné monster hunter in a flooded, post-apocalyptic Southwest.",tags:["indigenous","dystopia","climate","dark"],seed:true},
+ {t:"The Marrow Thieves",a:"Cherie Dimaline",y:2017,p:"Indigenous people are hunted for their bone marrow in a world that lost dreaming.",tags:["indigenous","dystopia"]},
+ {t:"Moon of the Crusted Snow",a:"Waubgeshig Rice",y:2018,p:"An Anishinaabe community endures a slow apocalypse in the north.",tags:["indigenous","dystopia","dark"]},
+ {t:"Future Home of the Living God",a:"Louise Erdrich",y:2017,p:"Evolution runs backward in a collapsing, surveillance-state America.",tags:["indigenous","dystopia","literary"]},
+ {t:"Walking the Clouds",a:"ed. Grace Dillon",y:2012,p:"The foundational anthology that named and gathered Indigenous futurism.",tags:["indigenous","literary"]},
+ {t:"Ancillary Justice",a:"Ann Leckie",y:2013,p:"A starship AI in a single human body seeks revenge; swept the major awards.",tags:["spaceopera","ai","queer"]},
+ {t:"Stories of Your Life and Others",a:"Ted Chiang",y:2002,p:"Precise, philosophical stories, including the basis for Arrival.",tags:["literary","firstcontact","philo"]},
+ {t:"Exhalation",a:"Ted Chiang",y:2019,p:"Nine meticulous meditations on time, choice, and machines.",tags:["literary","philo","ai"]},
+ {t:"All Systems Red",a:"Martha Wells",y:2017,p:"The first Murderbot story: a self-hacked security android that just wants to be left alone.",tags:["ai","cozy","spaceopera"],seed:true},
+ {t:"Network Effect",a:"Martha Wells",y:2020,p:"Murderbot's first full-length novel; a Hugo and Nebula winner.",tags:["ai","spaceopera","cozy"]},
+ {t:"Children of Time",a:"Adrian Tchaikovsky",y:2015,p:"Uplifted spiders inherit a terraformed world.",tags:["hardsf","spaceopera","firstcontact"]},
+ {t:"Blindsight",a:"Peter Watts",y:2006,p:"A harrowing hard-SF interrogation of consciousness and first contact.",tags:["hardsf","firstcontact","dark","philo"]},
+ {t:"Station Eleven",a:"Emily St. John Mandel",y:2014,p:"A traveling theater troupe after a civilization-ending flu.",tags:["literary","dystopia","cozy"]},
+ {t:"Sea of Tranquility",a:"Emily St. John Mandel",y:2022,p:"Time travel, lunar colonies, and a recurring moment across centuries.",tags:["literary","timetravel"]},
+ {t:"Klara and the Sun",a:"Kazuo Ishiguro",y:2021,p:"An artificial friend observes love and mortality; by a Nobel laureate.",tags:["literary","ai","philo"]},
+ {t:"Never Let Me Go",a:"Kazuo Ishiguro",y:2005,p:"The quiet horror of children raised for a single purpose.",tags:["literary","dystopia","dark","philo"]},
+ {t:"The Ministry of Time",a:"Kaliane Bradley",y:2024,p:"A time-travel romance and spy thriller; a 2025 Hugo finalist.",tags:["timetravel","romance","literary"]},
+ {t:"Project Hail Mary",a:"Andy Weir",y:2021,p:"A lone astronaut, an unlikely alien friendship, and a problem-solving rescue of Earth.",tags:["hardsf","firstcontact","cozy"],seed:true},
+ {t:"Annihilation",a:"Jeff VanderMeer",y:2014,p:"An all-women expedition into a transforming, unknowable zone.",tags:["dark","firstcontact","literary","philo"]},
+ {t:"The Ministry for the Future",a:"Kim Stanley Robinson",y:2020,p:"A near-future docu-fiction of how the world might confront climate catastrophe.",tags:["climate","hardsf","philo"]}
+];
+
+/* ---------- archetype copy keyed by dominant tag ---------- */
+const ARCH = {
+  hardsf:    {n:"The Hard-SF Engineer", d:"You want the physics to <em>check out</em>. Give you a rivet-counted starship, a tractable problem, and a slide rule, and you're home."},
+  spaceopera:{n:"The Empire-Builder",    d:"Galaxies, dynasties, and politics by the lightyear. You like your stakes cosmic and your casts enormous."},
+  cyberpunk: {n:"The Neon Renegade",     d:"High tech, low life. You'll take rain-slick megacities, jacked-in outlaws, and corporations gone feral."},
+  dystopia:  {n:"The Doomscroller",      d:"You read the worst-case scenario as a feature, not a bug. Crumbling regimes are your comfort food."},
+  climate:   {n:"The Solarpunk Dreamer", d:"You want SF that wrestles with the actual planet — collapse, repair, and what we owe the future."},
+  firstcontact:{n:"The Contact Seeker",  d:"The most interesting thing in any story is the alien. You crave the genuinely, gloriously unknowable."},
+  ai:        {n:"The Robot-Hearted",     d:"Minds made of metal and code move you most. You're here for the androids who feel too much (or won't admit it)."},
+  timetravel:{n:"The Timeline Tangler",  d:"Causality is a toy and you want to play. Loops, letters across centuries, and rewritten histories delight you."},
+  feminist:  {n:"The Feminist Futurist", d:"You read SF as a thought experiment about power and gender — worlds remade, assumptions detonated."},
+  queer:     {n:"The Queer Cosmonaut",   d:"You like your futures expansive, your identities unbound, and a little romance smuggled into the airlock."},
+  afro:      {n:"The Afrofuturist",       d:"You want Black imagination at the center of the future — myth, diaspora, resistance, and radical possibility."},
+  indigenous:{n:"The Indigenous Futurist",d:"You're drawn to survivance and worlds rebuilt on older knowledge, where apocalypse is something some peoples have already outlived."},
+  translated:{n:"The Global Voyager",     d:"Anglo-American SF is one island. You want the whole archipelago — voices from everywhere, translated and untranslatable."},
+  literary:  {n:"The Literary Stargazer", d:"Sentences matter as much as starships. You read SF for the prose, the ache, and the quiet between the big ideas."},
+  cozy:      {n:"The Cozy Optimist",      d:"Found families, gentle robots, tea. You believe the future can be kind, and you want books that agree."},
+  dark:      {n:"The Eldritch Adventurer",d:"The weirder and more unsettling, the better. You want SF that gets under the skin and stays there."},
+  military:  {n:"The Battle-Hardened",    d:"Boots, orbital drops, and the cost of war. You like your SF with a clear chain of command and a heavy conscience."},
+  philo:     {n:"The Big-Questions Mind", d:"Consciousness, free will, the limits of knowing — you read SF as philosophy that happens to have spaceships."},
+  romance:   {n:"The Star-Crossed Romantic",d:"At the end of the universe, you're still rooting for the lovers. Give you longing across the lightyears."}
+};
+const FALLBACK_ARCH = {n:"The Open-Minded Explorer", d:"You're hard to pin down — a true omnivore of the genre. So here's a spread of the very best the list has to offer."};
+
+/* ---------- state ---------- */
+const SEEDS = BOOKS.filter(b=>b.seed);
+let idx=0;
+const ratings = new Array(SEEDS.length).fill(null);
+
+/* ---------- screen helpers ---------- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+function startQuiz(){idx=0;renderCard();show('quiz');}
+
+function renderCard(){
+  const b=SEEDS[idx];
+  document.getElementById('cardSlot').innerHTML=`
+    <div class="card">
+      <div class="num">${idx+1}</div>
+      <div class="yr">${b.y}</div>
+      <h2>${b.t}</h2>
+      <div class="author"><span class="by">by</span> ${b.a}</div>
+      <p class="pitch">${b.p}</p>
+    </div>`;
+  const pct=(idx)/SEEDS.length*100;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pnum').textContent=`${idx+1} / ${SEEDS.length}`;
+  document.getElementById('backBtn').disabled = idx===0;
+}
+
+function rate(score){
+  ratings[idx]=score;
+  if(idx<SEEDS.length-1){idx++;renderCard();}
+  else{document.getElementById('pfill').style.width='100%';finish();}
+}
+function goBack(){if(idx>0){idx--;renderCard();}}
+
+/* ---------- recommendation engine ---------- */
+function finish(){
+  // build a taste profile across tags
+  const profile={};
+  SEEDS.forEach((b,i)=>{
+    const w=ratings[i]; if(w===null||w===0) return;
+    b.tags.forEach(tag=>{profile[tag]=(profile[tag]||0)+w;});
+  });
+
+  // pick archetype = strongest positive tag (skip the generic "classic" meta-tag)
+  let best=null,bestVal=0;
+  for(const tag in profile){ if(tag==="classic") continue; if(profile[tag]>bestVal){bestVal=profile[tag];best=tag;} }
+  const arch = (best && ARCH[best]) ? ARCH[best] : FALLBACK_ARCH;
+
+  // score every non-seed book
+  const seedTitles=new Set(SEEDS.map(b=>b.t));
+  const scored=BOOKS.filter(b=>!seedTitles.has(b.t)).map(b=>{
+    let s=0; b.tags.forEach(tag=>{ if(profile[tag]) s+=profile[tag]; });
+    s = s / Math.sqrt(b.tags.length);        // reward focused matches
+    s += (Math.random()-0.5)*0.001;          // tie-break jitter
+    return {b,s};
+  });
+  scored.sort((x,y)=>y.s-x.s);
+
+  // take top 3, no two books by the same author
+  const picks=[]; const usedAuthors=new Set();
+  for(const {b,s} of scored){
+    if(s<=0 && picks.length>0) break;        // stop if we run out of positive matches
+    if(usedAuthors.has(b.a)) continue;
+    picks.push(b); usedAuthors.add(b.a);
+    if(picks.length===3) break;
+  }
+  // safety net: if too few positive matches, fill with crowd-pleasers
+  if(picks.length<3){
+    const crowd=["Ancillary Justice","Stories of Your Life and Others","Children of Time","The Fifth Season","The Long Way to a Small, Angry Planet"];
+    for(const title of crowd){
+      const b=BOOKS.find(x=>x.t===title);
+      if(b && !picks.includes(b) && !usedAuthors.has(b.a)){picks.push(b);usedAuthors.add(b.a);}
+      if(picks.length===3) break;
+    }
+  }
+
+  // "why" reasons: name the shared tag they rated most positively
+  const tagWord={hardsf:"hard science",spaceopera:"galaxy-spanning space opera",cyberpunk:"cyberpunk",dystopia:"dystopia",climate:"climate-fiction",firstcontact:"first contact",ai:"AI & androids",timetravel:"time travel",feminist:"feminist SF",queer:"queer SF",afro:"Afrofuturism",indigenous:"Indigenous futurism",translated:"international & translated SF",literary:"literary SF",cozy:"cozy, hopeful SF",dark:"dark & unsettling SF",military:"military SF",philo:"big philosophical ideas",romance:"romance"};
+  function why(b){
+    let bt=null,bv=0;
+    b.tags.forEach(tag=>{ if(profile[tag]>bv){bv=profile[tag];bt=tag;} });
+    if(bt && tagWord[bt]) return `You lit up for ${tagWord[bt]} — this one's steeped in it.`;
+    return `A widely loved pick to broaden your horizons.`;
+  }
+
+  // render
+  document.getElementById('archName').innerHTML=arch.n;
+  document.getElementById('archDesc').innerHTML=arch.d;
+  const ranks=["#1 · Start here","#2 · Then this","#3 · And don't miss"];
+  document.getElementById('recSlot').innerHTML=picks.map((b,i)=>`
+    <div class="rec">
+      <div class="rank">${ranks[i]}</div>
+      <div class="yr">${b.y}</div>
+      <h3>${b.t}</h3>
+      <div class="author"><span class="by">by</span> ${b.a}</div>
+      <p class="pitch">${b.p}</p>
+      <div class="why"><b>Why you</b>${why(b)}</div>
+    </div>`).join('');
+
+  show('results');
+}
+
+function restart(){idx=0;ratings.fill(null);show('intro');}
+</script>
+</body>
+</html>
